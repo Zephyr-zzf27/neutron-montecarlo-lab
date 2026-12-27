@@ -54,7 +54,7 @@ Instead, **hierarchical lattice ray marching** (used in OpenMC and `mclab/geomet
 2. Compute distances ONLY to the **four cell walls** and the **1 or 2 local concentric cylinders** inside cell $(r, c)$ (fuel pellet $r_f = 0.4096\,\text{cm}$, Zircaloy-4 cladding $r_c = 0.4750\,\text{cm}$, or $\text{B}_4\text{C}$ rod $r_{\text{rod}} = 0.4500\,\text{cm}$).
 3. Advance across the nearest surface with a microscopic floating-point nudge $\epsilon_{\text{bump}} = 10^{-9}\,\text{cm}$ so the particle lands cleanly in the adjacent material or neighboring cell $(r', c')$.
 
-![Actual Monte Carlo simulated 2D neutron tracks in a 5x5 PWR pin lattice](assets/figures/04-2d-pin-lattice-tracks.svg)
+![Actual Monte Carlo simulated 2D neutron tracks in a 5x5 PWR pin lattice](../assets/figures/04-2d-pin-lattice-tracks.svg)
 
 ---
 

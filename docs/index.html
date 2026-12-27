@@ -45,11 +45,11 @@
       </nav>
 
       <div class="topbar-actions">
-        <button id="langToggle" class="icon-pill" title="Switch language">EN / 中文</button>
+        <button id="langToggle" class="icon-pill" title="Switch language">中文</button>
         <button id="themeToggle" class="icon-pill" title="Toggle Light / Dark theme" aria-label="Toggle theme">
           <span id="themeIcon">☾</span>
         </button>
-        <a class="link-pill" href="https://zephyr-zzf27.github.io/" target="_blank" rel="noopener" data-i18n="navHome">Portfolio ↗</a>
+        <a id="navHomeLink" class="link-pill" href="https://zephyr-zzf27.github.io/" target="_blank" rel="noopener" data-i18n="navHome">Portfolio ↗</a>
         <a class="link-pill accent" href="https://github.com/Zephyr-zzf27/neutron-montecarlo-lab" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
@@ -90,7 +90,7 @@
             <div class="legend-item"><span class="swatch therm"></span><span data-i18n="legTherm">Thermal (≤0.625 eV)</span></div>
             <div class="legend-item"><span class="swatch fiss"></span><span data-i18n="legFiss">UO₂ Fission</span></div>
             <div class="legend-item"><span class="swatch cap"></span><span data-i18n="legCap">B₄C Capture</span></div>
-            <div class="legend-item legend-pitch">p = 1.26 cm · 8.82×8.82 cm²</div>
+            <div class="legend-item legend-pitch" data-i18n="legPitch">Pitch p = 1.26 cm · 8.82×8.82 cm²</div>
           </div>
         </div>
 
@@ -220,17 +220,17 @@
       <!-- Concise Methodological Notes -->
       <div class="pillars-row">
         <div class="pillar-card card">
-          <div class="pillar-num mono">01 · CSG TRANSPORT</div>
+          <div class="pillar-num mono" data-i18n="pil1K">01 · CSG TRANSPORT</div>
           <h3 data-i18n="pil1T">3-Group Pin-Cell Ray Tracking</h3>
           <p data-i18n="pil1D">Free-flight sampling $s = -\ln\xi/\Sigma_{t,g}$ across cylindrical UO₂ fuel pellets ($r_f = 0.41\,\text{cm}$), Zircaloy-4 cladding, H₂O channels, and B₄C absorber rods.</p>
         </div>
         <div class="pillar-card card">
-          <div class="pillar-num mono">02 · VARIANCE REDUCTION</div>
+          <div class="pillar-num mono" data-i18n="pil2K">02 · VARIANCE REDUCTION</div>
           <h3 data-i18n="pil2T">Implicit Capture &amp; Roulette</h3>
           <p data-i18n="pil2D">Compare analog absorption termination against survival biasing ($w' = w\Sigma_s/\Sigma_t$) with unbiased Russian roulette cutoff at $w_{\text{cut}} = 0.25$.</p>
         </div>
         <div class="pillar-card card">
-          <div class="pillar-num mono">03 · SOURCE STATIONARITY</div>
+          <div class="pillar-num mono" data-i18n="pil3K">03 · SOURCE STATIONARITY</div>
           <h3 data-i18n="pil3T">Shannon Entropy Diagnostic</h3>
           <p data-i18n="pil3D">Tracks $H_{\text{src}} = -\sum_j p_j\log_2 p_j$ across fissile lattice bins to verify fundamental eigenmode stationarity from concentrated initial sources.</p>
         </div>
@@ -255,8 +255,8 @@
           </div>
           <div id="noteContent" class="markdown-body"></div>
           <div class="reader-footer">
-            <button id="btnPrevNote" class="action-btn">← Previous</button>
-            <button id="btnNextNote" class="action-btn primary">Next →</button>
+            <button id="btnPrevNote" class="action-btn" data-i18n="prevBtn">← Previous</button>
+            <button id="btnNextNote" class="action-btn primary" data-i18n="nextBtn">Next →</button>
           </div>
         </article>
       </div>
@@ -293,8 +293,8 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <span><strong>Zefeng Zhang (张泽峰 · Zephyr-zzf27)</strong> · Nuclear Engineering &amp; Nuclear Technology (2025), Harbin Engineering University (哈尔滨工程大学)</span>
-      <span>MIT License · <a href="https://zephyr-zzf27.github.io/" target="_blank" rel="noopener">zephyr-zzf27.github.io</a></span>
+      <span data-i18n="footerAuthor">Zefeng Zhang (Zephyr-zzf27) · Nuclear Engineering &amp; Nuclear Technology (2025), Harbin Engineering University</span>
+      <span><span data-i18n="footerLicense">MIT License · Offline KaTeX &amp; Marked</span> · <a id="footerHomeLink" href="https://zephyr-zzf27.github.io/" target="_blank" rel="noopener">zephyr-zzf27.github.io</a></span>
     </div>
   </footer>
 

@@ -32,7 +32,7 @@ By the **Law of Total Variance** (Rao–Blackwell theorem), replacing a random d
 
 $$\operatorname{Var}(S_{\text{implicit}}) \le \operatorname{Var}(S_{\text{analog}})$$
 
-![Analog vs Implicit Capture relative error scaling and Figure of Merit](assets/figures/03-variance-reduction-fom.svg)
+![Analog vs Implicit Capture relative error scaling and Figure of Merit](../assets/figures/03-variance-reduction-fom.svg)
 
 ---
 

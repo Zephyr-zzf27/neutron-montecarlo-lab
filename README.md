@@ -7,7 +7,7 @@
 [![Interactive Lab](https://img.shields.io/badge/web%20lab-GitHub%20Pages-123B5D?style=flat-square)](https://zephyr-zzf27.github.io/neutron-montecarlo-lab/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4B5563?style=flat-square)](LICENSE)
 
-[Interactive 2D Lattice Lab](https://zephyr-zzf27.github.io/neutron-montecarlo-lab/) · [中文说明 (README.zh-CN.md)](README.zh-CN.md) · [Technical Monographs (8)](notes/) · [Portfolio](https://zephyr-zzf27.github.io/)
+[Interactive 2D Lattice Lab](https://zephyr-zzf27.github.io/neutron-montecarlo-lab/?lang=en) · [中文说明 (README.zh-CN.md)](README.zh-CN.md) · [English Monographs (`notes/`)](notes/) · [中文专论 (`notes-zh/`)](notes-zh/) · [Portfolio](https://zephyr-zzf27.github.io/)
 
 ---
 
@@ -26,23 +26,26 @@ Authored by **Zefeng Zhang (张泽峰 · `Zephyr-zzf27`)**, B.Eng. candidate in 
 
 ---
 
-## Curriculum Position (Tier 03 of 05)
+## Curriculum Architecture (7-Repository Closed Loop)
 
-This repository occupies **Tier 03 of 05** in a five-stage undergraduate nuclear engineering computational sequence linking mathematical analysis, deterministic reactor physics, stochastic transport, and core thermal-hydraulics:
+`neutron-montecarlo-lab` is module **04** in a seven-repository nuclear engineering computational sequence spanning mathematical physics, evaluated nuclear data, deterministic neutronics, stochastic transport, thermal-hydraulics, radiation shielding, and multiphysics core control:
 
 ```text
-  01 mathematical-physics-map               ─┐
-  (Probability, Operators)   ├──▶  03 neutron-montecarlo-lab  ──▶  04 pwr-thermohydraulics-sim
-  02 reactor-physics-atlas  ─┘     (Stochastic Transport & k_eff)  (Subchannel Heat Transfer & DNBR)
-  (Deterministic Diffusion)
+01 mathematical-physics-map ──▶ 02 nuclear-physics-data ──▶ 03 reactor-physics-atlas
+                                                                      │
+                                                                      ▼
+07 reactor-multiphysics-control ◀── 06 radiation-shielding-kit ◀── 05 pwr-thermohydraulics-sim ◀── 04 neutron-montecarlo-lab
 ```
 
-| Tier | Repository | Role in Sequence |
+| # | Repository | Role in Closed Loop |
 | :---: | :--- | :--- |
-| `01` | [`mathematical-physics-map`](https://github.com/Zephyr-zzf27/mathematical-physics-map) | Measure-theoretic probability, linear operators, and numerical methods supporting Monte Carlo quadrature and power iteration. |
-| `02` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | Deterministic multi-group neutron diffusion, slowing-down theory, and four-factor criticality generalized here to exact Boltzmann transport without Fick's law. |
-| **`03`** | **`neutron-montecarlo-lab`** *(this repository)* | Exact CSG ray-traced Monte Carlo transport, LA-13511 criticality verification, implicit capture variance reduction, Shannon entropy diagnostics, and 2D pin-lattice power tallies. |
-| `04` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | Downstream thermal-hydraulic subchannel solver consuming radial/axial fission power profiles ($F_Q$) to evaluate coolant enthalpy rise, fuel centerline temperatures, and DNBR margins. |
+| `01` | [`mathematical-physics-map`](https://github.com/Zephyr-zzf27/mathematical-physics-map) | Complex analysis, integral transforms, and mathematical physics PDEs supporting Monte Carlo quadrature and transport operators. |
+| `02` | `nuclear-physics-data` *(planned)* | AME2020 binding energies, Doppler-broadened cross-section resonances, and fission spectra feeding macroscopic cross-section libraries. |
+| `03` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | Deterministic multi-group neutron diffusion, slowing-down theory, and criticality benchmarks generalized here to exact Boltzmann transport without Fick's law. |
+| **`04`** | **`neutron-montecarlo-lab`** *(this repository)* | Exact CSG ray-traced Monte Carlo transport, LA-13511 criticality verification, implicit capture variance reduction, Shannon entropy diagnostics, and 2D pin-lattice power tallies. |
+| `05` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | Downstream subchannel thermal-hydraulic solver consuming radial/axial fission power profiles ($F_Q$) to evaluate coolant enthalpy rise, fuel temperatures, and DNBR margins. |
+| `06` | [`radiation-shielding-kit`](https://github.com/Zephyr-zzf27/radiation-shielding-kit) | Ex-core gamma/neutron attenuation, point-kernel buildup factors, and multilayer dose-rate shielding analysis extending deep-penetration transport. |
+| `07` | `reactor-multiphysics-control` *(planned)* | Coupled neutronics–thermal-hydraulics feedback, xenon spatial control, and closed-loop core power regulation completing the design cycle. |
 
 ---
 
@@ -169,7 +172,8 @@ neutron-montecarlo-lab/
 ├── tests/test_mclab.py         # 19 physics & statistical verification tests
 ├── scripts/generate_figures.py # Reproducible archival white-paper SVG generator
 ├── assets/figures/             # 5 vector SVG benchmark plots + JSON summary
-├── notes/                      # 8 technical nuclear transport monographs
+├── notes/                      # 8 English technical nuclear transport monographs
+├── notes-zh/                   # 8 Chinese technical monographs (full bilingual parity)
 ├── docs/                       # Offline static GitHub Pages interactive web app
 └── build.mjs                   # Static bundler (KaTeX, Marked, monographs, figures)
 ```

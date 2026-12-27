@@ -19,6 +19,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = __dirname;
 const DOCS_DIR = path.join(ROOT, "docs");
 const NOTES_DIR = path.join(ROOT, "notes");
+const NOTES_ZH_DIR = path.join(ROOT, "notes-zh");
 const FIGURES_SRC = path.join(ROOT, "assets", "figures");
 const FIGURES_DST = path.join(DOCS_DIR, "assets", "figures");
 const VENDOR_DST = path.join(DOCS_DIR, "vendor");
@@ -156,16 +157,42 @@ function copyFigures() {
   return copied;
 }
 
+function rewriteDocLinks(rawMd) {
+  return rawMd
+    .replace(/\(\.\.\/assets\/figures\//g, "(assets/figures/")
+    .replace(
+      /\(\.\.\/mclab\//g,
+      "(https://github.com/Zephyr-zzf27/neutron-montecarlo-lab/blob/main/mclab/"
+    );
+}
+
 function bundleNotes() {
   const notes = NOTE_META.map((meta) => {
-    const filePath = path.join(NOTES_DIR, meta.file);
-    if (!fs.existsSync(filePath)) {
-      throw new Error(`Missing monograph file: ${filePath}`);
+    const filePathEn = path.join(NOTES_DIR, meta.file);
+    const filePathZh = path.join(NOTES_ZH_DIR, meta.file);
+    if (!fs.existsSync(filePathEn)) {
+      throw new Error(`Missing English monograph file: ${filePathEn}`);
     }
-    const md = fs.readFileSync(filePath, "utf-8");
-    const words = md.split(/\s+/).filter(Boolean).length;
-    const readMin = Math.max(3, Math.round(words / 180));
-    return { ...meta, readMin, markdown: md };
+    if (!fs.existsSync(filePathZh)) {
+      throw new Error(`Missing Chinese monograph file: ${filePathZh}`);
+    }
+    const mdEn = rewriteDocLinks(fs.readFileSync(filePathEn, "utf-8"));
+    const mdZh = rewriteDocLinks(fs.readFileSync(filePathZh, "utf-8"));
+    const wordsEn = mdEn.split(/\s+/).filter(Boolean).length;
+    const readMinEn = Math.max(3, Math.round(wordsEn / 180));
+    const charsZh = mdZh.replace(/\s+/g, "").length;
+    const readMinZh = Math.max(3, Math.round(charsZh / 420));
+    return {
+      ...meta,
+      titleEn: meta.en,
+      titleZh: meta.zh,
+      readMin: readMinEn,
+      readMinEn,
+      readMinZh,
+      markdown: mdEn,
+      markdownEn: mdEn,
+      markdownZh: mdZh,
+    };
   });
 
   let benchmarks = null;

@@ -7,7 +7,7 @@
 [![在线实验平台](https://img.shields.io/badge/web%20lab-GitHub%20Pages-123B5D?style=flat-square)](https://zephyr-zzf27.github.io/neutron-montecarlo-lab/)
 [![MIT 许可](https://img.shields.io/badge/license-MIT-4B5563?style=flat-square)](LICENSE)
 
-[在线二维晶格仿真平台](https://zephyr-zzf27.github.io/neutron-montecarlo-lab/) · [English README](README.md) · [8 篇技术专论](notes/) · [个人学术主页](https://zephyr-zzf27.github.io/)
+[在线二维晶格仿真平台（中文）](https://zephyr-zzf27.github.io/neutron-montecarlo-lab/?lang=zh) · [English README](README.md) · [8 篇中文技术专论 (`notes-zh/`)](notes-zh/) · [English Monographs (`notes/`)](notes/) · [个人学术主页](https://zephyr-zzf27.github.io/?lang=zh)
 
 ---
 
@@ -26,23 +26,26 @@
 
 ---
 
-## 课程与科研体系位置（Tier 03 / 05）
+## 七仓库闭环计算体系位置（04 / 07）
 
-本仓库位于五阶段核工程计算软件体系的**第 03 阶段（Tier 03 of 05）**，承接前置数学与确定论反应堆物理基础，并向下游堆芯热工水力耦合输出功率分布：
+本仓库为核工程七仓库开源计算闭环体系中的**第 04 个模块**，串联数理基础、核数据、确定论反应堆物理、蒙卡中子输运、堆芯热工水力、辐射屏蔽与多物理场堆芯控制：
 
 ```text
-  01 mathematical-physics-map               ─┐
-  （概率论、算子与数值方法）   ├──▶  03 neutron-montecarlo-lab  ──▶  04 pwr-thermohydraulics-sim
-  02 reactor-physics-atlas  ─┘     （蒙卡输运与临界特征值求解）      （子通道传热与 DNBR 分析）
-  （确定论中子扩散与慢化理论）
+01 mathematical-physics-map ──▶ 02 nuclear-physics-data ──▶ 03 reactor-physics-atlas
+                                                                      │
+                                                                      ▼
+07 reactor-multiphysics-control ◀── 06 radiation-shielding-kit ◀── 05 pwr-thermohydraulics-sim ◀── 04 neutron-montecarlo-lab
 ```
 
-| 阶段 | 仓库 | 逻辑衔接说明 |
+| 序号 | 仓库 | 闭环衔接说明 |
 | :---: | :--- | :--- |
 | `01` | [`mathematical-physics-map`](https://github.com/Zephyr-zzf27/mathematical-physics-map) | 概率测度、线性算子与数值分析基础，为蒙特卡洛抽样、中心极限定理误差估计与幂法源迭代提供数学支撑。 |
-| `02` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | 确定论多群扩散理论、中子慢化与四因子公式；本仓库将其推广至不依赖菲克定律的精确随机玻尔兹曼输运。 |
-| **`03`** | **`neutron-montecarlo-lab`** *（本仓库）* | 精确 CSG 光线追踪蒙卡输运、LA-13511 解析临界验证、隐式俘获降方差、香农熵源平稳性诊断与二维栅元功率分布计数。 |
-| `04` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | 下游热工水力子通道求解器，读取径向/轴向裂变功率分布与功率峰因子（$F_Q$），计算冷却剂焓升、芯块温度场及偏离泡核沸腾比（DNBR）。 |
+| `02` | `nuclear-physics-data`（规划中） | AME2020 核结合能、截面共振与裂变/衰变核数据，为多群宏观截面参数化提供物理基准。 |
+| `03` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | 确定论多群扩散理论、中子慢化与临界方程；本仓库将其推广至不依赖菲克定律的精确随机玻尔兹曼输运。 |
+| **`04`** | **`neutron-montecarlo-lab`** *（本仓库）* | 精确 CSG 光线追踪蒙卡输运、LA-13511 解析临界验证、隐式俘获降方差、香农熵源平稳性诊断与二维栅元功率分布计数。 |
+| `05` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | 下游热工水力子通道求解器，读取径向/轴向裂变功率分布与功率峰因子（$F_Q$），计算冷却剂焓升、芯块温度场及偏离泡核沸腾比（DNBR）。 |
+| `06` | [`radiation-shielding-kit`](https://github.com/Zephyr-zzf27/radiation-shielding-kit) | 堆外 $\gamma$/中子衰减、点核积分积累因子与多层复合屏蔽剂量分析，衔接深穿透输运问题。 |
+| `07` | `reactor-multiphysics-control`（规划中） | 核-热双向反馈耦合、氙振荡空间控制与闭环堆芯功率调节，完成反应堆物理至系统控制的工程闭环。 |
 
 ---
 
@@ -106,16 +109,16 @@ node build.mjs
 
 ---
 
-## 技术专论索引（`notes/`）
+## 中文技术专论索引（`notes-zh/`，英文版见 `notes/`）
 
-1. [01 · 蒙特卡洛基础与随机中子输运](notes/01-monte-carlo-foundations.md)
-2. [02 · 弹性散射运动学与中子慢化](notes/02-collision-kinematics.md)
-3. [03 · 临界计算与源迭代法（$k$ 特征值）](notes/03-criticality-power-iteration.md)
-4. [04 · 香农熵与裂变源收敛诊断](notes/04-shannon-entropy-diagnostics.md)
-5. [05 · 降方差方法：隐式俘获与俄罗斯轮盘赌](notes/05-variance-reduction.md)
-6. [06 · 构造实体几何光线追踪与非均匀栅元晶格](notes/06-ray-tracing-and-lattices.md)
-7. [07 · 通量计数器、估计器与联合方差最小化](notes/07-tallies-and-estimators.md)
-8. [08 · 解析基准验证与 OpenMC 方法论](notes/08-benchmarks-and-validation.md)
+1. [01 · 蒙特卡洛基础与随机中子输运](notes-zh/01-monte-carlo-foundations.md)
+2. [02 · 弹性散射运动学与中子慢化](notes-zh/02-collision-kinematics.md)
+3. [03 · 临界计算与源迭代法（$k$ 特征值）](notes-zh/03-criticality-power-iteration.md)
+4. [04 · 香农熵与裂变源收敛诊断](notes-zh/04-shannon-entropy-diagnostics.md)
+5. [05 · 降方差方法：隐式俘获与俄罗斯轮盘赌](notes-zh/05-variance-reduction.md)
+6. [06 · 构造实体几何光线追踪与非均匀栅元晶格](notes-zh/06-ray-tracing-and-lattices.md)
+7. [07 · 通量计数器、估计器与联合方差最小化](notes-zh/07-tallies-and-estimators.md)
+8. [08 · 解析基准验证与 OpenMC 方法论](notes-zh/08-benchmarks-and-validation.md)
 
 ---
 

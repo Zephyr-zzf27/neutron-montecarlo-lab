@@ -11,6 +11,7 @@
   // ===================== Bilingual I18N Dictionary =====================
   const I18N = {
     en: {
+      pageTitle: "neutron-montecarlo-lab · Monte Carlo Neutron Transport & Criticality Engine",
       brandSub: "Monte Carlo Neutron Transport · Harbin Engineering University",
       tabSim: "2D Lattice Simulator",
       tabNotes: "Monographs (8)",
@@ -26,6 +27,7 @@
       legTherm: "Thermal (≤0.625 eV)",
       legFiss: "UO₂ Fission",
       legCap: "B₄C Capture",
+      legPitch: "Pitch p = 1.26 cm · 8.82×8.82 cm²",
       mKeff: "Active k_eff ± σ",
       mGen: "Generation",
       mEntropy: "Shannon H_src",
@@ -48,12 +50,15 @@
       btnPlay: "Resume",
       btnStep: "Step +1 Gen",
       btnReset: "Reset",
+      pil1K: "01 · CSG TRANSPORT",
       pil1T: "3-Group Pin-Cell Ray Tracking",
       pil1D:
         "Free-flight sampling $s = -\\ln\\xi / \\Sigma_{t,g}$ across cylindrical UO₂ pellets ($r_f = 0.41\\,\\text{cm}$), Zircaloy-4 cladding, H₂O channels, and B₄C absorber rods.",
+      pil2K: "02 · VARIANCE REDUCTION",
       pil2T: "Implicit Capture & Roulette",
       pil2D:
         "Compare analog absorption termination against survival biasing ($w' = w\\Sigma_s/\\Sigma_t$) with unbiased Russian roulette cutoff at $w_{\\text{cut}} = 0.25$.",
+      pil3K: "03 · SOURCE STATIONARITY",
       pil3T: "Shannon Entropy Diagnostic",
       pil3D:
         "Tracks $H_{\\text{src}} = -\\sum_j p_j \\log_2 p_j$ across fissile lattice bins to verify fundamental eigenmode stationarity from concentrated initial sources.",
@@ -70,14 +75,30 @@
       regSub: "SUBCRITICAL",
       phaseInact: "INACTIVE",
       phaseAct: "ACTIVE",
+      cyclePrefix: "Cycle k",
+      popUnit: "n/gen",
+      rodUnit: "B₄C",
+      keffMetaPrefix: "Mean k",
+      entropyMetaPrefix: "H_max",
+      chartMean: "— Mean",
+      chartCycle: "— Cycle",
+      chartEntropy: "— H_src",
+      chartCeil: "-- H_max",
       tipFuel: "UO₂ Fuel Pin",
       tipRod: "B₄C Control Rod",
       tipPower: "Rel. Power",
       tipClickInsert: "Click to insert B₄C rod",
       tipClickWithdraw: "Click to withdraw B₄C rod",
       readMin: "min read",
+      footerAuthor:
+        "Zefeng Zhang (Zephyr-zzf27) · Nuclear Engineering & Nuclear Technology (2025), Harbin Engineering University",
+      footerLicense: "MIT License · Offline KaTeX & Marked",
+      langBtnLabel: "中文",
+      langSwitchTitle: "Switch to Chinese (中文)",
+      themeSwitchTitle: "Toggle Light / Dark theme",
     },
     zh: {
+      pageTitle: "neutron-montecarlo-lab · 蒙特卡洛中子输运与临界计算平台",
       brandSub: "蒙特卡洛中子输运与临界计算 · 哈尔滨工程大学核工程",
       tabSim: "二维晶格仿真",
       tabNotes: "技术专论 (8)",
@@ -93,6 +114,7 @@
       legTherm: "热中子 (≤0.625 eV)",
       legFiss: "UO₂ 裂变位点",
       legCap: "B₄C 俘获吸收",
+      legPitch: "栅距 p = 1.26 cm · 组件 8.82×8.82 cm²",
       mKeff: "活跃代 k_eff ± σ",
       mGen: "迭代代数",
       mEntropy: "香农熵 H_src",
@@ -115,12 +137,15 @@
       btnPlay: "继续",
       btnStep: "单步 +1 代",
       btnReset: "重置",
+      pil1K: "01 · CSG 几何输运",
       pil1T: "三群栅元光线追踪",
       pil1D:
         "按指数自由程 $s = -\\ln\\xi / \\Sigma_{t,g}$ 追踪中子穿越圆柱 UO₂ 芯块（$r_f = 0.41\\,\\text{cm}$）、锆-4 包壳、轻水通道与 B₄C 吸收体。",
+      pil2K: "02 · 降方差技术",
       pil2T: "隐式俘获与俄罗斯轮盘赌",
       pil2D:
         "对比纯模拟吸收终止与存活偏倚（$w' = w\\Sigma_s/\\Sigma_t$）配合无偏轮盘赌截断（$w_{\\text{cut}} = 0.25$）的降方差效果。",
+      pil3K: "03 · 裂变源平稳性",
       pil3T: "香农熵源收敛诊断",
       pil3D:
         "在可裂变栅元网格上实时统计 $H_{\\text{src}} = -\\sum_j p_j \\log_2 p_j$，检验集中点源向基波本征模收敛的平稳性。",
@@ -132,17 +157,31 @@
         "全部图件均由纯 Python/NumPy 蒙卡程序运行 py -3.10 scripts/generate_figures.py 生成，与 Peierls 积分输运及 LA-13511 基准比对。",
       prevBtn: "← 上一篇",
       nextBtn: "下一篇 →",
-      regCrit: "临界 CRITICAL",
-      regSuper: "超临界 SUPER",
-      regSub: "次临界 SUB",
+      regCrit: "临界状态",
+      regSuper: "超临界",
+      regSub: "次临界",
       phaseInact: "非活跃代",
       phaseAct: "活跃计数代",
+      cyclePrefix: "本代 k",
+      popUnit: "中子/代",
+      rodUnit: "根 B₄C",
+      keffMetaPrefix: "均值 k",
+      entropyMetaPrefix: "上限 H_max",
+      chartMean: "— 均值",
+      chartCycle: "— 单代",
+      chartEntropy: "— 香农熵",
+      chartCeil: "-- 理论上限",
       tipFuel: "UO₂ 燃料棒",
       tipRod: "B₄C 控制棒",
       tipPower: "相对功率",
       tipClickInsert: "点击插入 B₄C 控制棒",
       tipClickWithdraw: "点击抽出 B₄C 控制棒",
       readMin: "分钟阅读",
+      footerAuthor: "张泽峰（Zephyr-zzf27）· 哈尔滨工程大学核科学与技术学院 · 核工程与核技术专业（2025 级）",
+      footerLicense: "MIT 开源许可 · 离线 KaTeX 与 Marked",
+      langBtnLabel: "EN",
+      langSwitchTitle: "切换至英文 (English)",
+      themeSwitchTitle: "切换浅色 / 深色纸质主题",
     },
   };
 
@@ -826,8 +865,19 @@
   }
 
   // ===================== Canvas Renderers =====================
+  function resolveInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("lang");
+      if (q === "zh" || q === "en") return q;
+      const saved = localStorage.getItem("mclab-lang");
+      if (saved === "zh" || saved === "en") return saved;
+    } catch (_) {}
+    return "en";
+  }
+
   const sim = new ReactorMCSimulator();
-  let currentLang = "en";
+  let currentLang = resolveInitialLang();
   let currentTheme = "light";
   let hoverCell = null; // {row, col}
 
@@ -1242,6 +1292,16 @@
       kCtx.stroke();
     }
 
+    // Compact bilingual legend inside plot
+    const dict = I18N[currentLang];
+    kCtx.font = '600 9.5px "Inter", "PingFang SC", sans-serif';
+    kCtx.textAlign = "right";
+    kCtx.textBaseline = "top";
+    kCtx.fillStyle = isDark ? "#7DA6D6" : "#123B5D";
+    kCtx.fillText(dict.chartMean, padL + pw - 2, padT + 1);
+    kCtx.fillStyle = isDark ? "#D98A54" : "#9A3412";
+    kCtx.fillText(dict.chartCycle, padL + pw - 58, padT + 1);
+
     kCtx.restore();
   }
 
@@ -1317,6 +1377,16 @@
       eCtx.stroke();
     }
 
+    // Compact bilingual legend inside plot
+    const dictE = I18N[currentLang];
+    eCtx.font = '600 9.5px "Inter", "PingFang SC", sans-serif';
+    eCtx.textAlign = "right";
+    eCtx.textBaseline = "top";
+    eCtx.fillStyle = isDark ? "#D98A54" : "#9A3412";
+    eCtx.fillText(dictE.chartEntropy, padL + pw - 2, padT + 1);
+    eCtx.fillStyle = isDark ? "#9D8EC7" : "#5B4B8A";
+    eCtx.fillText(dictE.chartCeil, padL + pw - 62, padT + 1);
+
     eCtx.restore();
   }
 
@@ -1330,7 +1400,7 @@
     const sign = rhoPcm >= 0 ? "+" : "";
     document.getElementById(
       "valKeffCycle"
-    ).textContent = `Cycle k = ${m.kLast.toFixed(3)} · ρ = ${sign}${rhoPcm} pcm`;
+    ).textContent = `${dict.cyclePrefix} = ${m.kLast.toFixed(3)} · ρ = ${sign}${rhoPcm} pcm`;
 
     // Criticality regime badge
     let regime = "critical";
@@ -1352,7 +1422,7 @@
     const phPill = document.getElementById("phasePill");
     phPill.className = `phase-pill ${isAct ? "active" : "inactive"}`;
     phPill.textContent = isAct ? dict.phaseAct : dict.phaseInact;
-    document.getElementById("valPop").textContent = `${sim.nVisualParticles + sim.nBgParticles} n/gen`;
+    document.getElementById("valPop").textContent = `${sim.nVisualParticles + sim.nBgParticles} ${dict.popUnit}`;
 
     const pct = Math.min(100, Math.round((m.entropy / Math.max(m.entropyMax, 0.01)) * 100));
     document.getElementById("valEntropy").textContent = `${m.entropy.toFixed(2)} bits`;
@@ -1363,9 +1433,9 @@
     document.getElementById("valFiss").textContent = String(m.fissionsPerGen);
     document.getElementById("valLeak").textContent = `${m.leakagePct.toFixed(1)}%`;
 
-    document.getElementById("rodCountBadge").textContent = `${sim.controlRods.size} B₄C`;
-    document.getElementById("spKeffMeta").textContent = `k = ${m.kMean.toFixed(4)}`;
-    document.getElementById("spEntropyMeta").textContent = `H_max = ${m.entropyMax.toFixed(2)} bits`;
+    document.getElementById("rodCountBadge").textContent = `${sim.controlRods.size} ${dict.rodUnit}`;
+    document.getElementById("spKeffMeta").textContent = `${dict.keffMetaPrefix} = ${m.kMean.toFixed(4)}`;
+    document.getElementById("spEntropyMeta").textContent = `${dict.entropyMetaPrefix} = ${m.entropyMax.toFixed(2)} bits`;
 
     drawKeffSparkline();
     drawEntropySparkline();
@@ -1523,13 +1593,19 @@
     document.getElementById("noteBadge").textContent = `${note.num} · ${(
       currentLang === "zh" ? note.tagZh : note.tagEn
     ).toUpperCase()}`;
-    document.getElementById("noteReadTime").textContent = `${note.readMin} ${dict.readMin}`;
+    const readMin = currentLang === "zh" ? note.readMinZh || note.readMin : note.readMinEn || note.readMin;
+    document.getElementById("noteReadTime").textContent = `${readMin} ${dict.readMin}`;
+
+    const mdBody =
+      currentLang === "zh"
+        ? note.markdownZh || note.markdownEn || note.markdown
+        : note.markdownEn || note.markdown;
 
     const contentEl = document.getElementById("noteContent");
     if (window.marked && typeof window.marked.parse === "function") {
       // Protect LaTeX blocks before marked parses underscores/backslashes!
       const mathHolders = [];
-      let safeMd = note.markdown.replace(/\$\$[\s\S]+?\$\$/g, (m) => {
+      let safeMd = mdBody.replace(/\$\$[\s\S]+?\$\$/g, (m) => {
         mathHolders.push(m);
         return `@@MATH_BLOCK_${mathHolders.length - 1}@@`;
       });
@@ -1543,7 +1619,7 @@
       contentEl.innerHTML = html;
       renderMathIn(contentEl);
     } else {
-      contentEl.textContent = note.markdown;
+      contentEl.textContent = mdBody;
     }
 
     document.getElementById("btnPrevNote").disabled = idx === 0;
@@ -1613,6 +1689,12 @@
   function applyLanguage() {
     const dict = I18N[currentLang];
     document.documentElement.setAttribute("data-lang", currentLang);
+    document.documentElement.setAttribute("lang", currentLang === "zh" ? "zh-CN" : "en");
+    document.title = dict.pageTitle;
+    try {
+      localStorage.setItem("mclab-lang", currentLang);
+    } catch (_) {}
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (dict[key]) {
@@ -1621,6 +1703,20 @@
     });
     // Render inline math in pillar cards
     document.querySelectorAll(".pillar-card p").forEach((el) => renderMathIn(el));
+
+    const langBtn = document.getElementById("langToggle");
+    if (langBtn) {
+      langBtn.textContent = dict.langBtnLabel;
+      langBtn.title = dict.langSwitchTitle;
+    }
+    const themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) themeBtn.title = dict.themeSwitchTitle;
+
+    const homeUrl = `https://zephyr-zzf27.github.io/?lang=${currentLang}`;
+    const navHome = document.getElementById("navHomeLink");
+    const footHome = document.getElementById("footerHomeLink");
+    if (navHome) navHome.href = homeUrl;
+    if (footHome) footHome.href = homeUrl;
 
     document.getElementById("btnPlayPause").textContent = sim.running ? dict.btnPause : dict.btnPlay;
     document.getElementById("btnPrevNote").textContent = dict.prevBtn;

@@ -33,7 +33,7 @@ $$\hat{\phi}_{\text{tl}} = \frac{1}{N V} \sum_{\ell \in V} w_\ell\,d_\ell, \qqua
 - **Pros**: Unmatched performance in optically thin regions, small spatial mesh cells, and fine 2D pin-lattice tallies; strictly non-zero whenever a track passes through a voxel!
 - **Cons**: In optically thick low-scattering media where paths terminate rapidly, track-length variance can slightly exceed collision variance.
 
-![2D Spatial Mesh Thermal Flux and Fission Power Density Heatmap](assets/figures/05-flux-mesh-heatmap.svg)
+![2D Spatial Mesh Thermal Flux and Fission Power Density Heatmap](../assets/figures/05-flux-mesh-heatmap.svg)
 
 ---
 

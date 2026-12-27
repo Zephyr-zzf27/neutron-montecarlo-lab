@@ -31,7 +31,7 @@ $$H_{\text{src}}^{(m)} = -\sum_{\substack{j=1 \\ p_j^{(m)} > 0}}^{M} p_j^{(m)} \
    For our $7\times 7$ PWR assembly with $5$ inserted $\text{B}_4\text{C}$ control rods ($M_{\text{fiss}} = 49 - 5 = 44$ fuel pins), the theoretical ceiling is $\log_2(44) = 5.459\,\text{bits}$.
 3. **Physical Asymptote**: Because $\text{B}_4\text{C}$ control rods depress local thermal flux in neighboring pins (and vacuum boundaries bow the flux into a cosine/Bessel shape), the true fundamental eigenmode $S_0(\mathbf{r})$ is non-uniform, so the stationary plateau satisfies $H_{\text{stat}} < \log_2(M_{\text{fiss}})$.
 
-![Shannon Entropy H_src convergence from a single-pin point source vs uniform start](assets/figures/02-shannon-entropy.svg)
+![Shannon Entropy H_src convergence from a single-pin point source vs uniform start](../assets/figures/02-shannon-entropy.svg)
 
 ---
 

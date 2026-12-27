@@ -25,7 +25,7 @@ Monte Carlo codes such as **OpenMC**, **MCNP**, and **`mclab`** solve for $(k_0,
 3. **Eigenvalue Update**: Estimate cycle multiplication factor $k^{(m+1)}$ using collision, track-length, and analog estimators (Monograph 07).
 4. **Source Resampling**: Resample exactly $N$ sites from the banked daughter fission sites to initialize generation $m + 1$ with constant population size $N$ (preventing exponential population explosion when $k_{\text{eff}} > 1$ or extinction when $k_{\text{eff}} < 1$).
 
-![Power-iteration k_eff convergence on the 1-group critical bare slab benchmark](assets/figures/01-keff-convergence.svg)
+![Power-iteration k_eff convergence on the 1-group critical bare slab benchmark](../assets/figures/01-keff-convergence.svg)
 
 ---
 
