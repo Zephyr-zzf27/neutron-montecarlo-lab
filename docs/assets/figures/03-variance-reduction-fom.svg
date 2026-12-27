@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Variance Reduction Scaling and Figure of Merit">
+  <defs>
+    <style>
+      .title { font: 600 17px "Georgia", "Newsreader", "Times New Roman", serif; fill: #16181D; }
+      .subtitle { font: 400 11.5px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #4B5563; }
+      .axis-label { font: 600 12px "Inter", "Segoe UI", system-ui, sans-serif; fill: #16181D; }
+      .tick { font: 400 10.5px "JetBrains Mono", "Cascadia Code", Consolas, monospace; fill: #4B5563; }
+      .mono { font: 600 11px "JetBrains Mono", "Cascadia Code", Consolas, monospace; fill: #16181D; }
+      .legend { font: 500 11px "Inter", "Segoe UI", system-ui, sans-serif; fill: #16181D; }
+      .kicker { font: 700 10.5px "Inter", "Segoe UI", system-ui, sans-serif; letter-spacing: 0.06em; fill: #123B5D; }
+    </style>
+  </defs>
+  <rect width="960" height="500" rx="4" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1.2"/>
+
+  <text x="88" y="36" class="title">Central Limit Theorem Scaling (N⁻¹/²) — Analog vs Implicit Capture</text>
+  <text x="88" y="58" class="subtitle">Relative Standard Error R = σ / μ on 1-group multiplying slab | Variance Reduction = 2.25× | Russian Roulette w_cut = 0.20</text>
+  <rect x="88" y="82" width="836" height="346" fill="#FFFFFF"/>
+  <line x1="88" y1="406.7" x2="924" y2="406.7" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="78" y="410.7" text-anchor="end" class="tick">0.5%</text>
+  <line x1="88" y1="340.5" x2="924" y2="340.5" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="78" y="344.5" text-anchor="end" class="tick">1.0%</text>
+  <line x1="88" y1="274.4" x2="924" y2="274.4" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="78" y="278.4" text-anchor="end" class="tick">2.0%</text>
+  <line x1="88" y1="186.9" x2="924" y2="186.9" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="78" y="190.9" text-anchor="end" class="tick">5.0%</text>
+  <line x1="88" y1="120.7" x2="924" y2="120.7" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="78" y="124.7" text-anchor="end" class="tick">10.0%</text>
+  <line x1="135.7" y1="82" x2="135.7" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="135.7" y="448" text-anchor="middle" class="tick">250</text>
+  <line x1="283.8" y1="82" x2="283.8" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="283.8" y="448" text-anchor="middle" class="tick">500</text>
+  <line x1="431.9" y1="82" x2="431.9" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="431.9" y="448" text-anchor="middle" class="tick">1,000</text>
+  <line x1="580.1" y1="82" x2="580.1" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="580.1" y="448" text-anchor="middle" class="tick">2,000</text>
+  <line x1="728.2" y1="82" x2="728.2" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="728.2" y="448" text-anchor="middle" class="tick">4,000</text>
+  <line x1="876.3" y1="82" x2="876.3" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="876.3" y="448" text-anchor="middle" class="tick">8,000</text>
+  <line x1="127.0" y1="167.3" x2="889.3" y2="337.6" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="673.7" y="277.4" class="tick" style="fill:#4B5563">Theoretical Slope ∝ N⁻¹/²</text>
+  <polygon points="135.7,187.0 283.8,205.0 431.9,235.4 580.1,271.5 728.2,304.7 876.3,338.1 876.3,376.8 728.2,341.7 580.1,304.4 431.9,271.5 283.8,243.4 135.7,206.7" fill="#123B5D" fill-opacity="0.08"/>
+  <polyline points="135.7,187.0 283.8,205.0 431.9,235.4 580.1,271.5 728.2,304.7 876.3,338.1" fill="none" stroke="#9A3412" stroke-width="2.3"/>
+  <polyline points="135.7,206.7 283.8,243.4 431.9,271.5 580.1,304.4 728.2,341.7 876.3,376.8" fill="none" stroke="#123B5D" stroke-width="2.6"/>
+  <rect x="132.1" y="183.4" width="7.2" height="7.2" fill="#9A3412" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="135.7" cy="206.7" r="4.3" fill="#123B5D" stroke="#FFFFFF" stroke-width="1.3"/>
+  <rect x="280.2" y="201.4" width="7.2" height="7.2" fill="#9A3412" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="283.8" cy="243.4" r="4.3" fill="#123B5D" stroke="#FFFFFF" stroke-width="1.3"/>
+  <rect x="428.3" y="231.8" width="7.2" height="7.2" fill="#9A3412" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="431.9" cy="271.5" r="4.3" fill="#123B5D" stroke="#FFFFFF" stroke-width="1.3"/>
+  <rect x="576.5" y="267.9" width="7.2" height="7.2" fill="#9A3412" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="580.1" cy="304.4" r="4.3" fill="#123B5D" stroke="#FFFFFF" stroke-width="1.3"/>
+  <rect x="724.6" y="301.1" width="7.2" height="7.2" fill="#9A3412" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="728.2" cy="341.7" r="4.3" fill="#123B5D" stroke="#FFFFFF" stroke-width="1.3"/>
+  <rect x="872.7" y="334.5" width="7.2" height="7.2" fill="#9A3412" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="876.3" cy="376.8" r="4.3" fill="#123B5D" stroke="#FFFFFF" stroke-width="1.3"/>
+  <rect x="88" y="82" width="836" height="346" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="506.0" y="478" text-anchor="middle" class="axis-label">Number of Simulated Neutron Histories N (Log Scale)</text>
+  <text x="24" y="255.0" text-anchor="middle" class="axis-label" transform="rotate(-90 24 255.0)">Relative Standard Error R = σ / μ (Log Scale)</text>
+  <rect x="592" y="100" width="318" height="114" rx="4" fill="#FAF9F6" fill-opacity="0.96" stroke="#CBC6BA" stroke-width="1"/>
+  <rect x="608" y="120" width="7.5" height="7.5" fill="#9A3412"/>
+  <text x="626" y="128" class="legend">Analog MC (R@8k = 1.03%)</text>
+  <circle cx="612" cy="148" r="4.2" fill="#123B5D"/>
+  <text x="626" y="152" class="legend">Implicit Capture (R@8k = 0.68%)</text>
+  <text x="608" y="180" class="mono" style="fill:#1F6E5C">Variance Reduction: 2.25× lower σ²</text>
+  <text x="608" y="200" class="tick">FOM (Implicit) = 104,449 vs Analog 78,242 s⁻¹</text>
+</svg>

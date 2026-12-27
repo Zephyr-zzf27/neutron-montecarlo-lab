@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>neutron-montecarlo-lab · Monte Carlo Neutron Transport &amp; Criticality Engine</title>
+  <meta name="description" content="Pure-Python/NumPy Monte Carlo neutron transport and k-eigenvalue criticality laboratory with an interactive 2D 7x7 PWR pin-lattice simulator and 8 technical monographs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="30" height="30">
+            <rect x="2.5" y="2.5" width="31" height="31" rx="4" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+            <circle cx="11" cy="11" r="2.8" fill="var(--terracotta)"/>
+            <circle cx="25" cy="11" r="2.8" fill="var(--terracotta)"/>
+            <circle cx="11" cy="25" r="2.8" fill="var(--terracotta)"/>
+            <circle cx="25" cy="25" r="2.8" fill="var(--terracotta)"/>
+            <circle cx="18" cy="18" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M11 11 L18 18 L25 11 M18 18 L25 25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">neutron-montecarlo-lab</div>
+          <div class="brand-sub" data-i18n="brandSub">Monte Carlo Neutron Transport · Harbin Engineering University</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Workspace navigation">
+        <button class="tab-btn active" data-tab="simulator" role="tab" aria-selected="true">
+          <span data-i18n="tabSim">2D Lattice Simulator</span>
+        </button>
+        <button class="tab-btn" data-tab="monographs" role="tab" aria-selected="false">
+          <span data-i18n="tabNotes">Monographs (8)</span>
+        </button>
+        <button class="tab-btn" data-tab="benchmarks" role="tab" aria-selected="false">
+          <span data-i18n="tabBench">Benchmarks &amp; Figures</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="langToggle" class="icon-pill" title="Switch language">EN / 中文</button>
+        <button id="themeToggle" class="icon-pill" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+        <a class="link-pill" href="https://zephyr-zzf27.github.io/" target="_blank" rel="noopener" data-i18n="navHome">Portfolio ↗</a>
+        <a class="link-pill accent" href="https://github.com/Zephyr-zzf27/neutron-montecarlo-lab" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ==================== TAB 1: 2D MONTE CARLO LATTICE SIMULATOR ==================== -->
+    <section id="tab-simulator" class="tab-panel active">
+      <div class="sim-layout">
+        <!-- Left / Primary Stage: 7x7 PWR Core Schematic Canvas -->
+        <div class="reactor-stage card">
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <span id="regimeDot" class="status-dot critical"></span>
+              <div>
+                <h1 class="stage-title" data-i18n="coreTitle">7×7 Heterogeneous PWR Fuel Assembly</h1>
+                <p class="stage-hint" data-i18n="coreHint">Click any lattice cell to insert or withdraw a B₄C control rod.</p>
+              </div>
+            </div>
+            <div class="stage-tools">
+              <div class="segmented" role="group" aria-label="Canvas overlay mode">
+                <button class="seg-btn" data-overlay="tracks" data-i18n="ovTracks">Tracks</button>
+                <button class="seg-btn" data-overlay="heatmap" data-i18n="ovHeat">Heatmap</button>
+                <button class="seg-btn active" data-overlay="both" data-i18n="ovBoth">Both</button>
+              </div>
+              <span id="rodCountBadge" class="badge-mono">3 B₄C</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="reactorCanvas" width="680" height="680"></canvas>
+            <div id="pinTooltip" class="pin-tooltip hidden"></div>
+          </div>
+
+          <div class="legend-strip">
+            <div class="legend-item"><span class="swatch fast"></span><span data-i18n="legFast">Fast (&gt;10 keV)</span></div>
+            <div class="legend-item"><span class="swatch epi"></span><span data-i18n="legEpi">Epithermal</span></div>
+            <div class="legend-item"><span class="swatch therm"></span><span data-i18n="legTherm">Thermal (≤0.625 eV)</span></div>
+            <div class="legend-item"><span class="swatch fiss"></span><span data-i18n="legFiss">UO₂ Fission</span></div>
+            <div class="legend-item"><span class="swatch cap"></span><span data-i18n="legCap">B₄C Capture</span></div>
+            <div class="legend-item legend-pitch">p = 1.26 cm · 8.82×8.82 cm²</div>
+          </div>
+        </div>
+
+        <!-- Right Console: Quantitative Telemetry + Convergence Plots + Physics Parameters -->
+        <div class="control-column">
+          <div class="telemetry-grid">
+            <div class="metric-card hero-metric">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="mKeff">Active k_eff ± σ</span>
+                <span id="regimePill" class="regime-pill critical">CRITICAL</span>
+              </div>
+              <div class="metric-value mono" id="valKeff">1.000 ± 0.000</div>
+              <div class="metric-sub mono" id="valKeffCycle">Cycle k = 1.000 · ρ = 0 pcm</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="mGen">Generation</span>
+                <span id="phasePill" class="phase-pill inactive">INACTIVE</span>
+              </div>
+              <div class="metric-value mono" id="valGen">0</div>
+              <div class="metric-sub mono" id="valPop">310 n/gen</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label" data-i18n="mEntropy">Shannon H_src</span>
+                <span class="metric-unit mono" id="valEntropyPct">0%</span>
+              </div>
+              <div class="metric-value mono" id="valEntropy">0.00 bits</div>
+              <div class="entropy-bar"><div id="entropyFill" class="entropy-fill" style="width: 0%"></div></div>
+            </div>
+
+            <div class="metric-card compact">
+              <span class="metric-label" data-i18n="mFT">Fast / Thermal</span>
+              <div class="metric-value mono sm" id="valFT">0.00</div>
+            </div>
+
+            <div class="metric-card compact">
+              <span class="metric-label" data-i18n="mFiss">Fissions / Gen</span>
+              <div class="metric-value mono sm" id="valFiss">0</div>
+            </div>
+
+            <div class="metric-card compact">
+              <span class="metric-label" data-i18n="mLeak">Leakage</span>
+              <div class="metric-value mono sm" id="valLeak">0.0%</div>
+            </div>
+          </div>
+
+          <div class="sparklines-card card">
+            <div class="spark-block">
+              <div class="spark-header">
+                <span class="spark-title" data-i18n="spKeff">k_eff Power-Iteration Convergence</span>
+                <span class="spark-meta mono" id="spKeffMeta">k = 1.0000</span>
+              </div>
+              <canvas id="keffChart" class="spark-canvas"></canvas>
+            </div>
+            <div class="spark-divider"></div>
+            <div class="spark-block">
+              <div class="spark-header">
+                <span class="spark-title" data-i18n="spEntropy">Shannon Entropy H_src (Source Stationarity)</span>
+                <span class="spark-meta mono" id="spEntropyMeta">H_max = 5.46 bits</span>
+              </div>
+              <canvas id="entropyChart" class="spark-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="controls-card card">
+            <div class="controls-section">
+              <div class="section-kicker" data-i18n="secPresets">CONFIGURATIONS</div>
+              <div class="preset-grid">
+                <button class="preset-btn active" data-preset="critical" data-i18n="prCrit">Critical Core</button>
+                <button class="preset-btn" data-preset="supercritical" data-i18n="prSuper">Supercritical (Unrodded)</button>
+                <button class="preset-btn" data-preset="scram" data-i18n="prScram">Control Rod SCRAM</button>
+                <button class="preset-btn" data-preset="entropy" data-i18n="prEntropy">Point-Source Entropy Test</button>
+              </div>
+            </div>
+
+            <div class="controls-section sliders-grid">
+              <label class="slider-row">
+                <div class="slider-top">
+                  <span data-i18n="slEnrich">UO₂ Fuel Enrichment (²³⁵U)</span>
+                  <span class="mono slider-val" id="outEnrich">3.80%</span>
+                </div>
+                <input type="range" id="slEnrich" min="2.0" max="5.0" step="0.1" value="3.8" />
+              </label>
+
+              <label class="slider-row">
+                <div class="slider-top">
+                  <span data-i18n="slMod">H₂O Moderator Density</span>
+                  <span class="mono slider-val" id="outMod">0.72 g/cm³</span>
+                </div>
+                <input type="range" id="slMod" min="0.25" max="1.00" step="0.01" value="0.72" />
+              </label>
+
+              <label class="slider-row">
+                <div class="slider-top">
+                  <span data-i18n="slBank">B₄C Control Bank Insertion</span>
+                  <span class="mono slider-val" id="outBank">33%</span>
+                </div>
+                <input type="range" id="slBank" min="0" max="100" step="1" value="33" />
+              </label>
+            </div>
+
+            <div class="controls-section switches-row">
+              <label class="toggle-chip">
+                <input type="checkbox" id="chkImplicit" checked />
+                <span class="toggle-track"></span>
+                <span data-i18n="swImplicit">Implicit Capture (VR)</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="chkLeakage" checked />
+                <span class="toggle-track"></span>
+                <span data-i18n="swLeak">Finite Core Leakage</span>
+              </label>
+            </div>
+
+            <div class="playback-bar">
+              <button id="btnPlayPause" class="action-btn primary" data-i18n="btnPause">Pause</button>
+              <button id="btnStep" class="action-btn" data-i18n="btnStep">Step +1 Gen</button>
+              <button id="btnReset" class="action-btn danger-soft" data-i18n="btnReset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concise Methodological Notes -->
+      <div class="pillars-row">
+        <div class="pillar-card card">
+          <div class="pillar-num mono">01 · CSG TRANSPORT</div>
+          <h3 data-i18n="pil1T">3-Group Pin-Cell Ray Tracking</h3>
+          <p data-i18n="pil1D">Free-flight sampling $s = -\ln\xi/\Sigma_{t,g}$ across cylindrical UO₂ fuel pellets ($r_f = 0.41\,\text{cm}$), Zircaloy-4 cladding, H₂O channels, and B₄C absorber rods.</p>
+        </div>
+        <div class="pillar-card card">
+          <div class="pillar-num mono">02 · VARIANCE REDUCTION</div>
+          <h3 data-i18n="pil2T">Implicit Capture &amp; Roulette</h3>
+          <p data-i18n="pil2D">Compare analog absorption termination against survival biasing ($w' = w\Sigma_s/\Sigma_t$) with unbiased Russian roulette cutoff at $w_{\text{cut}} = 0.25$.</p>
+        </div>
+        <div class="pillar-card card">
+          <div class="pillar-num mono">03 · SOURCE STATIONARITY</div>
+          <h3 data-i18n="pil3T">Shannon Entropy Diagnostic</h3>
+          <p data-i18n="pil3D">Tracks $H_{\text{src}} = -\sum_j p_j\log_2 p_j$ across fissile lattice bins to verify fundamental eigenmode stationarity from concentrated initial sources.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TECHNICAL MONOGRAPHS (8) ==================== -->
+    <section id="tab-monographs" class="tab-panel">
+      <div class="notes-layout">
+        <aside class="notes-sidebar card">
+          <div class="sidebar-head">
+            <h2 data-i18n="notesHeading">Technical Monographs</h2>
+            <p data-i18n="notesSub">Derivations grounded in Lewis &amp; Miller (1984), Lux &amp; Koblinger (1991), LA-13511 (2003), and Romano et al. (2015).</p>
+          </div>
+          <div id="notesList" class="notes-list"></div>
+        </aside>
+
+        <article class="note-reader card">
+          <div class="reader-meta">
+            <span id="noteBadge" class="badge-mono neutral">01 · FOUNDATIONS</span>
+            <span id="noteReadTime" class="muted-meta">5 min read</span>
+          </div>
+          <div id="noteContent" class="markdown-body"></div>
+          <div class="reader-footer">
+            <button id="btnPrevNote" class="action-btn">← Previous</button>
+            <button id="btnNextNote" class="action-btn primary">Next →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BENCHMARKS & VECTOR FIGURES ==================== -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div class="bench-hero card">
+        <div>
+          <div class="section-kicker" data-i18n="benchKicker">PYTHON MCLAB VERIFICATION SUITE</div>
+          <h2 class="bench-title" data-i18n="benchTitle">Analytical Benchmarks &amp; Reproducible Vector Figures</h2>
+          <p class="bench-desc" data-i18n="benchDesc">Generated directly from verified NumPy/SciPy Monte Carlo runs via <code>py -3.10 scripts/generate_figures.py</code> against Peierls integral-transport and Los Alamos LA-13511 reference solutions.</p>
+        </div>
+        <div id="benchStats" class="bench-stats-row"></div>
+      </div>
+
+      <div id="figureGallery" class="figure-gallery"></div>
+    </section>
+  </main>
+
+  <!-- Full-resolution SVG Lightbox Modal -->
+  <div id="svgModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-box card">
+      <div class="modal-head">
+        <span id="modalTitle" class="modal-title"></span>
+        <button id="modalClose" class="icon-pill" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>Zefeng Zhang (张泽峰 · Zephyr-zzf27)</strong> · Nuclear Engineering &amp; Nuclear Technology (2025), Harbin Engineering University (哈尔滨工程大学)</span>
+      <span>MIT License · <a href="https://zephyr-zzf27.github.io/" target="_blank" rel="noopener">zephyr-zzf27.github.io</a></span>
+    </div>
+  </footer>
+
+  <!-- Offline Vendor Libraries -->
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="vendor/marked/marked.umd.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Shannon Entropy Fission Source Convergence">
+  <defs>
+    <style>
+      .title { font: 600 17px "Georgia", "Newsreader", "Times New Roman", serif; fill: #16181D; }
+      .subtitle { font: 400 11.5px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; fill: #4B5563; }
+      .axis-label { font: 600 12px "Inter", "Segoe UI", system-ui, sans-serif; fill: #16181D; }
+      .tick { font: 400 10.5px "JetBrains Mono", "Cascadia Code", Consolas, monospace; fill: #4B5563; }
+      .mono { font: 600 11px "JetBrains Mono", "Cascadia Code", Consolas, monospace; fill: #16181D; }
+      .legend { font: 500 11px "Inter", "Segoe UI", system-ui, sans-serif; fill: #16181D; }
+      .kicker { font: 700 10.5px "Inter", "Segoe UI", system-ui, sans-serif; letter-spacing: 0.06em; fill: #123B5D; }
+    </style>
+  </defs>
+  <rect width="960" height="500" rx="4" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1.2"/>
+
+  <text x="84" y="36" class="title">Shannon Entropy H_src Source Convergence — 7×7 Heterogeneous PWR Assembly</text>
+  <text x="84" y="58" class="subtitle">H_src = −Σ p_j log₂(p_j) over 44 fissile UO₂ pins (5 B₄C control rods inserted) | Point-source cold start vs Uniform initialization</text>
+  <rect x="84" y="82" width="356.8" height="346" fill="#F1EFE9"/>
+  <rect x="440.8" y="82" width="485.2" height="346" fill="#FFFFFF"/>
+  <rect x="84" y="117.4" width="842" height="1.7" fill="#1F6E5C" fill-opacity="0.14"/>
+  <line x1="84" y1="428.0" x2="926" y2="428.0" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="74" y="432.0" text-anchor="end" class="tick">0.0</text>
+  <line x1="84" y1="370.3" x2="926" y2="370.3" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="74" y="374.3" text-anchor="end" class="tick">1.0</text>
+  <line x1="84" y1="312.7" x2="926" y2="312.7" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="74" y="316.7" text-anchor="end" class="tick">2.0</text>
+  <line x1="84" y1="255.0" x2="926" y2="255.0" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="74" y="259.0" text-anchor="end" class="tick">3.0</text>
+  <line x1="84" y1="197.3" x2="926" y2="197.3" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="74" y="201.3" text-anchor="end" class="tick">4.0</text>
+  <line x1="84" y1="139.7" x2="926" y2="139.7" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="74" y="143.7" text-anchor="end" class="tick">5.0</text>
+  <line x1="84" y1="82.0" x2="926" y2="82.0" stroke="#E5E2DA" stroke-width="1"/>
+  <text x="74" y="86.0" text-anchor="end" class="tick">6.0</text>
+  <line x1="84.0" y1="82" x2="84.0" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="84.0" y="448" text-anchor="middle" class="tick">0</text>
+  <line x1="226.7" y1="82" x2="226.7" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="226.7" y="448" text-anchor="middle" class="tick">10</text>
+  <line x1="369.4" y1="82" x2="369.4" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="369.4" y="448" text-anchor="middle" class="tick">20</text>
+  <line x1="512.1" y1="82" x2="512.1" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="512.1" y="448" text-anchor="middle" class="tick">30</text>
+  <line x1="654.8" y1="82" x2="654.8" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="654.8" y="448" text-anchor="middle" class="tick">40</text>
+  <line x1="797.6" y1="82" x2="797.6" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="797.6" y="448" text-anchor="middle" class="tick">50</text>
+  <line x1="926.0" y1="82" x2="926.0" y2="428" stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="926.0" y="448" text-anchor="middle" class="tick">60</text>
+  <line x1="84" y1="113.2" x2="926" y2="113.2" stroke="#5B4B8A" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="918" y="106.2" text-anchor="end" class="tick" style="fill:#5B4B8A;font-weight:600">Uniform Ceiling log₂(44) = 5.46 bits</text>
+  <line x1="84" y1="118.3" x2="926" y2="118.3" stroke="#1F6E5C" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="440.8" y1="82" x2="440.8" y2="428" stroke="#9A3412" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <text x="450.8" y="414" class="tick" style="fill:#9A3412;font-weight:600">Cycle 25: Source Stationarity Reached</text>
+  <polyline points="84.0,116.0 98.3,117.8 112.5,118.9 126.8,117.8 141.1,119.5 155.4,116.7 169.6,119.6 183.9,118.2 198.2,117.0 212.4,121.3 226.7,119.5 241.0,118.7 255.3,119.7 269.5,121.1 283.8,116.9 298.1,120.0 312.3,119.7 326.6,118.2 340.9,119.6 355.2,118.6 369.4,117.3 383.7,120.9 398.0,119.3 412.2,119.4 426.5,119.4 440.8,118.0 455.1,116.3 469.3,118.4 483.6,119.1 497.9,119.9 512.1,118.2 526.4,118.1 540.7,117.8 554.9,119.2 569.2,118.8 583.5,119.2 597.8,119.6 612.0,119.5 626.3,117.8 640.6,117.8 654.8,118.1 669.1,117.5 683.4,117.1 697.7,117.4 711.9,118.0 726.2,117.7 740.5,118.8 754.7,117.5 769.0,117.8 783.3,118.7 797.6,118.0 811.8,117.4 826.1,118.2 840.4,118.5 854.6,117.5 868.9,118.4 883.2,119.6 897.5,119.4 911.7,118.5 926.0,117.0" fill="none" stroke="#123B5D" stroke-width="2.1"/>
+  <polyline points="84.0,428.0 98.3,128.0 112.5,118.9 126.8,121.5 141.1,120.0 155.4,117.9 169.6,119.1 183.9,118.6 198.2,121.4 212.4,116.8 226.7,116.5 241.0,119.2 255.3,117.8 269.5,119.3 283.8,118.5 298.1,118.3 312.3,121.1 326.6,115.9 340.9,119.0 355.2,116.4 369.4,118.1 383.7,117.2 398.0,116.5 412.2,117.6 426.5,119.3 440.8,118.0 455.1,118.2 469.3,116.9 483.6,117.8 497.9,120.1 512.1,118.0 526.4,117.5 540.7,116.9 554.9,118.2 569.2,120.1 583.5,119.1 597.8,117.2 612.0,120.8 626.3,117.7 640.6,118.4 654.8,119.4 669.1,118.9 683.4,117.2 697.7,118.7 711.9,117.4 726.2,119.1 740.5,118.7 754.7,120.3 769.0,118.0 783.3,117.7 797.6,118.8 811.8,119.9 826.1,118.3 840.4,119.6 854.6,119.3 868.9,119.8 883.2,120.3 897.5,117.9 911.7,119.7 926.0,121.2" fill="none" stroke="#9A3412" stroke-width="2.5"/>
+  <circle cx="84.0" cy="428.0" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="112.5" cy="118.9" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="141.1" cy="120.0" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="169.6" cy="119.1" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="198.2" cy="121.4" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="226.7" cy="116.5" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="255.3" cy="117.8" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="283.8" cy="118.5" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="312.3" cy="121.1" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="340.9" cy="119.0" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="369.4" cy="118.1" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="398.0" cy="116.5" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="426.5" cy="119.3" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="455.1" cy="118.2" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="483.6" cy="117.8" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="512.1" cy="118.0" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="540.7" cy="116.9" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="569.2" cy="120.1" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="597.8" cy="117.2" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="626.3" cy="117.7" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="654.8" cy="119.4" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="683.4" cy="117.2" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="711.9" cy="117.4" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="740.5" cy="118.7" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="769.0" cy="118.0" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="797.6" cy="118.8" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="826.1" cy="118.3" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="854.6" cy="119.3" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="883.2" cy="120.3" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="911.7" cy="119.7" r="2.9" fill="#9A3412" stroke="#FFFFFF" stroke-width="1"/>
+  <rect x="84" y="82" width="842" height="346" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="505.0" y="478" text-anchor="middle" class="axis-label">Power-Iteration Cycle</text>
+  <text x="24" y="255.0" text-anchor="middle" class="axis-label" transform="rotate(-90 24 255.0)">Shannon Entropy H_src (bits)</text>
+  <rect x="628" y="294" width="286" height="92" rx="4" fill="#FAF9F6" fill-opacity="0.96" stroke="#CBC6BA" stroke-width="1"/>
+  <line x1="642" y1="316" x2="664" y2="316" stroke="#9A3412" stroke-width="2.5"/>
+  <text x="672" y="320" class="legend">Corner Point Start (H₀ = 0.00 bits)</text>
+  <line x1="642" y1="338" x2="664" y2="338" stroke="#123B5D" stroke-width="2.1"/>
+  <text x="672" y="342" class="legend">Uniform Pin Start (H₀ = 5.41 bits)</text>
+  <text x="642" y="368" class="mono" style="fill:#1F6E5C">Converged H_stat = 5.371 ± 0.014 bits</text>
+</svg>

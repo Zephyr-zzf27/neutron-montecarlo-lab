@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use neutron-montecarlo-lab in coursework, teaching, or nuclear engineering research, please cite it as below."
+title: "neutron-montecarlo-lab: Pure-Python/NumPy Monte Carlo Neutron Transport and k-Eigenvalue Criticality Laboratory"
+version: 1.0.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/Zephyr-zzf27/neutron-montecarlo-lab"
+url: "https://zephyr-zzf27.github.io/neutron-montecarlo-lab/"
+authors:
+  - family-names: "Zhang"
+    given-names: "Zefeng"
+    alias: "Zephyr-zzf27"
+    email: "3526575431@qq.com"
+    affiliation: "Harbin Engineering University (Nuclear Engineering and Nuclear Technology)"
+keywords:
+  - nuclear engineering
+  - monte carlo neutron transport
+  - criticality
+  - k-eigenvalue
+  - shannon entropy
+  - variance reduction
+  - la-13511
+  - peierls integral equation
+  - openmc
+  - pwr pin lattice
