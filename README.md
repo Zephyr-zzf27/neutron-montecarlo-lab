@@ -31,7 +31,7 @@ Authored by **Zefeng Zhang (张泽峰 · `Zephyr-zzf27`)**, B.Eng. candidate in 
 This repository occupies **Tier 03 of 05** in a five-stage undergraduate nuclear engineering computational sequence linking mathematical analysis, deterministic reactor physics, stochastic transport, and core thermal-hydraulics:
 
 ```text
-  01 mathnote               ─┐
+  01 mathematical-physics-map               ─┐
   (Probability, Operators)   ├──▶  03 neutron-montecarlo-lab  ──▶  04 pwr-thermohydraulics-sim
   02 reactor-physics-atlas  ─┘     (Stochastic Transport & k_eff)  (Subchannel Heat Transfer & DNBR)
   (Deterministic Diffusion)
@@ -39,7 +39,7 @@ This repository occupies **Tier 03 of 05** in a five-stage undergraduate nuclear
 
 | Tier | Repository | Role in Sequence |
 | :---: | :--- | :--- |
-| `01` | [`mathnote`](https://github.com/Zephyr-zzf27/mathnote) | Measure-theoretic probability, linear operators, and numerical methods supporting Monte Carlo quadrature and power iteration. |
+| `01` | [`mathematical-physics-map`](https://github.com/Zephyr-zzf27/mathematical-physics-map) | Measure-theoretic probability, linear operators, and numerical methods supporting Monte Carlo quadrature and power iteration. |
 | `02` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | Deterministic multi-group neutron diffusion, slowing-down theory, and four-factor criticality generalized here to exact Boltzmann transport without Fick's law. |
 | **`03`** | **`neutron-montecarlo-lab`** *(this repository)* | Exact CSG ray-traced Monte Carlo transport, LA-13511 criticality verification, implicit capture variance reduction, Shannon entropy diagnostics, and 2D pin-lattice power tallies. |
 | `04` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | Downstream thermal-hydraulic subchannel solver consuming radial/axial fission power profiles ($F_Q$) to evaluate coolant enthalpy rise, fuel centerline temperatures, and DNBR margins. |

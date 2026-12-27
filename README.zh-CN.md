@@ -31,7 +31,7 @@
 本仓库位于五阶段核工程计算软件体系的**第 03 阶段（Tier 03 of 05）**，承接前置数学与确定论反应堆物理基础，并向下游堆芯热工水力耦合输出功率分布：
 
 ```text
-  01 mathnote               ─┐
+  01 mathematical-physics-map               ─┐
   （概率论、算子与数值方法）   ├──▶  03 neutron-montecarlo-lab  ──▶  04 pwr-thermohydraulics-sim
   02 reactor-physics-atlas  ─┘     （蒙卡输运与临界特征值求解）      （子通道传热与 DNBR 分析）
   （确定论中子扩散与慢化理论）
@@ -39,7 +39,7 @@
 
 | 阶段 | 仓库 | 逻辑衔接说明 |
 | :---: | :--- | :--- |
-| `01` | [`mathnote`](https://github.com/Zephyr-zzf27/mathnote) | 概率测度、线性算子与数值分析基础，为蒙特卡洛抽样、中心极限定理误差估计与幂法源迭代提供数学支撑。 |
+| `01` | [`mathematical-physics-map`](https://github.com/Zephyr-zzf27/mathematical-physics-map) | 概率测度、线性算子与数值分析基础，为蒙特卡洛抽样、中心极限定理误差估计与幂法源迭代提供数学支撑。 |
 | `02` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | 确定论多群扩散理论、中子慢化与四因子公式；本仓库将其推广至不依赖菲克定律的精确随机玻尔兹曼输运。 |
 | **`03`** | **`neutron-montecarlo-lab`** *（本仓库）* | 精确 CSG 光线追踪蒙卡输运、LA-13511 解析临界验证、隐式俘获降方差、香农熵源平稳性诊断与二维栅元功率分布计数。 |
 | `04` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | 下游热工水力子通道求解器，读取径向/轴向裂变功率分布与功率峰因子（$F_Q$），计算冷却剂焓升、芯块温度场及偏离泡核沸腾比（DNBR）。 |
