@@ -40,12 +40,12 @@ Authored by **Zefeng Zhang (张泽峰 · `Zephyr-zzf27`)**, B.Eng. candidate in 
 | # | Repository | Role in Closed Loop |
 | :---: | :--- | :--- |
 | `01` | [`mathematical-physics-map`](https://github.com/Zephyr-zzf27/mathematical-physics-map) | Complex analysis, integral transforms, and mathematical physics PDEs supporting Monte Carlo quadrature and transport operators. |
-| `02` | `nuclear-physics-data` *(planned)* | AME2020 binding energies, Doppler-broadened cross-section resonances, and fission spectra feeding macroscopic cross-section libraries. |
+| `02` | [`nuclear-physics-data`](https://github.com/Zephyr-zzf27/nuclear-physics-data) | AME2020 binding energies, Doppler-broadened cross-section resonances, and fission spectra feeding macroscopic cross-section libraries. |
 | `03` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | Deterministic multi-group neutron diffusion, slowing-down theory, and criticality benchmarks generalized here to exact Boltzmann transport without Fick's law. |
 | **`04`** | **`neutron-montecarlo-lab`** *(this repository)* | Exact CSG ray-traced Monte Carlo transport, LA-13511 criticality verification, implicit capture variance reduction, Shannon entropy diagnostics, and 2D pin-lattice power tallies. |
 | `05` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | Downstream subchannel thermal-hydraulic solver consuming radial/axial fission power profiles ($F_Q$) to evaluate coolant enthalpy rise, fuel temperatures, and DNBR margins. |
 | `06` | [`radiation-shielding-kit`](https://github.com/Zephyr-zzf27/radiation-shielding-kit) | Ex-core gamma/neutron attenuation, point-kernel buildup factors, and multilayer dose-rate shielding analysis extending deep-penetration transport. |
-| `07` | `reactor-multiphysics-control` *(planned)* | Coupled neutronics–thermal-hydraulics feedback, xenon spatial control, and closed-loop core power regulation completing the design cycle. |
+| `07` | [`reactor-multiphysics-control`](https://github.com/Zephyr-zzf27/reactor-multiphysics-control) | Coupled neutronics–thermal-hydraulics feedback, xenon spatial control, and closed-loop core power regulation completing the design cycle. |
 
 ---
 

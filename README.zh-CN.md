@@ -40,12 +40,12 @@
 | 序号 | 仓库 | 闭环衔接说明 |
 | :---: | :--- | :--- |
 | `01` | [`mathematical-physics-map`](https://github.com/Zephyr-zzf27/mathematical-physics-map) | 概率测度、线性算子与数值分析基础，为蒙特卡洛抽样、中心极限定理误差估计与幂法源迭代提供数学支撑。 |
-| `02` | `nuclear-physics-data`（规划中） | AME2020 核结合能、截面共振与裂变/衰变核数据，为多群宏观截面参数化提供物理基准。 |
+| `02` | [`nuclear-physics-data`](https://github.com/Zephyr-zzf27/nuclear-physics-data) | AME2020 核结合能、截面共振与裂变/衰变核数据，为多群宏观截面参数化提供物理基准。 |
 | `03` | [`reactor-physics-atlas`](https://github.com/Zephyr-zzf27/reactor-physics-atlas) | 确定论多群扩散理论、中子慢化与临界方程；本仓库将其推广至不依赖菲克定律的精确随机玻尔兹曼输运。 |
 | **`04`** | **`neutron-montecarlo-lab`** *（本仓库）* | 精确 CSG 光线追踪蒙卡输运、LA-13511 解析临界验证、隐式俘获降方差、香农熵源平稳性诊断与二维栅元功率分布计数。 |
 | `05` | [`pwr-thermohydraulics-sim`](https://github.com/Zephyr-zzf27/pwr-thermohydraulics-sim) | 下游热工水力子通道求解器，读取径向/轴向裂变功率分布与功率峰因子（$F_Q$），计算冷却剂焓升、芯块温度场及偏离泡核沸腾比（DNBR）。 |
 | `06` | [`radiation-shielding-kit`](https://github.com/Zephyr-zzf27/radiation-shielding-kit) | 堆外 $\gamma$/中子衰减、点核积分积累因子与多层复合屏蔽剂量分析，衔接深穿透输运问题。 |
-| `07` | `reactor-multiphysics-control`（规划中） | 核-热双向反馈耦合、氙振荡空间控制与闭环堆芯功率调节，完成反应堆物理至系统控制的工程闭环。 |
+| `07` | [`reactor-multiphysics-control`](https://github.com/Zephyr-zzf27/reactor-multiphysics-control) | 核-热双向反馈耦合、氙振荡空间控制与闭环堆芯功率调节，完成反应堆物理至系统控制的工程闭环。 |
 
 ---
 
